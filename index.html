@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodSaver - Save Food, Save Money, Save the Planet</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- ===== PRELOADER ===== -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-food">
+                <span>🍎</span><span>🍕</span><span>🥗</span><span>🍰</span><span>🍜</span>
+            </div>
+            <h2>FoodSaver</h2>
+            <div class="preloader-bar">
+                <div class="preloader-fill"></div>
+            </div>
+            <p>Loading delicious deals...</p>
+        </div>
+    </div>
+
+    <!-- ===== FLOATING PARTICLES BACKGROUND ===== -->
+    <div id="particles-bg"></div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-icon">🥘</span>
+                <span class="logo-text">Food<span class="highlight">Saver</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#features" class="nav-link"><i class="fas fa-star"></i> Features</a></li>
+                <li><a href="#listings" class="nav-link"><i class="fas fa-store"></i> Deals</a></li>
+                <li><a href="#mealshare" class="nav-link"><i class="fas fa-heart"></i> MealShare</a></li>
+                <li><a href="#rewards" class="nav-link"><i class="fas fa-gift"></i> Rewards</a></li>
+                <li><a href="#business" class="nav-link"><i class="fas fa-briefcase"></i> Business</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" onclick="openModal('loginModal')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge animate-bounce-in">
+                    <i class="fas fa-leaf"></i> Supporting SDG: Zero Poverty
+                </div>
+                <h1 class="hero-title">
+                    <span class="line line-1">Save <span class="gradient-text">Food</span>,</span>
+                    <span class="line line-2">Save <span class="gradient-text">Money</span>,</span>
+                    <span class="line line-3">Save the <span class="gradient-text">Planet</span> 🌍</span>
+                </h1>
+                <p class="hero-subtitle">Get surplus food from your favourite restaurants, cafés, bakeries & supermarkets at up to <span class="highlight-number">70% OFF</span>. Join thousands of Malaysians reducing food waste!</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-large btn-gradient" onclick="openModal('registerModal')">
+                        <i class="fas fa-rocket"></i> Start Saving Now
+                        <span class="btn-shine"></span>
+                    </button>
+                    <button class="btn btn-large btn-outline" onclick="scrollToSection('listings')">
+                        <i class="fas fa-search"></i> Browse Deals
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item scroll-reveal">
+                        <div class="stat-icon">🏪</div>
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Partner Stores</div>
+                    </div>
+                    <div class="stat-item scroll-reveal">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-number" data-target="50000">0</div>
+                        <div class="stat-label">Meals Saved</div>
+                    </div>
+                    <div class="stat-item scroll-reveal">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-number" data-target="1200000">0</div>
+                        <div class="stat-label">RM Saved</div>
+                    </div>
+                    <div class="stat-item scroll-reveal">
+                        <div class="stat-icon">😊</div>
+                        <div class="stat-number" data-target="25000">0</div>
+                        <div class="stat-label">Happy Users</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-phone-mockup">
+                    <div class="phone-screen">
+                        <div class="mockup-header">
+                            <span>🏠</span> Home
+                        </div>
+                        <div class="mockup-search">🔍 Search deals near you...</div>
+                        <div class="mockup-cards">
+                            <div class="mockup-card mc-1">
+                                <div class="mc-img">🍔</div>
+                                <div class="mc-info">
+                                    <div class="mc-name">Gourmet Burger</div>
+                                    <div class="mc-price"><s>RM25</s> <span>RM8</span></div>
+                                </div>
+                            </div>
+                            <div class="mockup-card mc-2">
+                                <div class="mc-img">🥐</div>
+                                <div class="mc-info">
+                                    <div class="mc-name">Fresh Croissant</div>
+                                    <div class="mc-price"><s>RM12</s> <span>RM4</span></div>
+                                </div>
+                            </div>
+                            <div class="mockup-card mc-3">
+                                <div class="mc-img">🍱</div>
+                                <div class="mc-info">
+                                    <div class="mc-name">Bento Set</div>
+                                    <div class="mc-price"><s>RM18</s> <span>RM6</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-deal fd-1">
+                    <span>🍕</span> 70% OFF
+                </div>
+                <div class="floating-deal fd-2">
+                    <span>🥗</span> Fresh Deal!
+                </div>
+                <div class="floating-deal fd-3">
+                    <span>🎁</span> Free Points!
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('features')">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section id="how-it-works" class="section how-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">Simple & Easy</span>
+                <h2 class="section-title">How FoodSaver <span class="gradient-text">Works</span></h2>
+                <p class="section-subtitle">Three simple steps to save food and money</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card scroll-reveal" style="--delay: 0.1s">
+                    <div class="step-number">01</div>
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">🔍</div>
+                        <div class="step-ring"></div>
+                    </div>
+                    <h3>Browse Deals</h3>
+                    <p>Discover amazing surplus food deals from restaurants, cafés, bakeries, and supermarkets near you.</p>
+                    <div class="step-decoration"></div>
+                </div>
+                <div class="step-connector">
+                    <svg viewBox="0 0 100 20"><path d="M0 10 Q50 0 100 10" stroke="url(#connectorGrad)" stroke-width="3" fill="none"/><defs><linearGradient id="connectorGrad"><stop offset="0%" stop-color="#FF6B6B"/><stop offset="100%" stop-color="#4ECDC4"/></linearGradient></defs></svg>
+                </div>
+                <div class="step-card scroll-reveal" style="--delay: 0.3s">
+                    <div class="step-number">02</div>
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">🛒</div>
+                        <div class="step-ring"></div>
+                    </div>
+                    <h3>Order & Pay</h3>
+                    <p>Add items to your cart, make a secure payment, and receive a QR code for pickup verification.</p>
+                    <div class="step-decoration"></div>
+                </div>
+                <div class="step-connector">
+                    <svg viewBox="0 0 100 20"><path d="M0 10 Q50 20 100 10" stroke="url(#connectorGrad)" stroke-width="3" fill="none"/></svg>
+                </div>
+                <div class="step-card scroll-reveal" style="--delay: 0.5s">
+                    <div class="step-number">03</div>
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">📱</div>
+                        <div class="step-ring"></div>
+                    </div>
+                    <h3>Pick Up & Enjoy</h3>
+                    <p>Show your QR code at the store, pick up your food, and earn reward points for every purchase!</p>
+                    <div class="step-decoration"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section id="features" class="section features-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">Why Choose Us</span>
+                <h2 class="section-title">Amazing <span class="gradient-text">Features</span></h2>
+                <p class="section-subtitle">Everything you need to save food and money in one place</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card scroll-reveal" style="--delay: 0.1s">
+                    <div class="feature-icon" style="--color: #FF6B6B">🏷️</div>
+                    <h3>Up to 70% Off</h3>
+                    <p>Get restaurant-quality food at unbeatable prices. Save big on your favourite meals.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card scroll-reveal" style="--delay: 0.2s">
+                    <div class="feature-icon" style="--color: #4ECDC4">📍</div>
+                    <h3>Nearby Deals</h3>
+                    <p>Find surplus food deals based on your location. Never miss great food around you.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card scroll-reveal" style="--delay: 0.3s">
+                    <div class="feature-icon" style="--color: #FFE66D">⚡</div>
+                    <h3>Instant QR Code</h3>
+                    <p>Get your pickup QR code instantly after purchase. Quick scan, quick collect.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card scroll-reveal" style="--delay: 0.4s">
+                    <div class="feature-icon" style="--color: #A8E6CF">🎁</div>
+                    <h3>Reward Points</h3>
+                    <p>Earn 1 point for every RM1 spent. Redeem for discounts, vouchers, or donate.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card scroll-reveal" style="--delay: 0.5s">
+                    <div class="feature-icon" style="--color: #DDA0DD">❤️</div>
+                    <h3>MealShare</h3>
+                    <p>Donate RM1, RM3, or RM5 to help provide meals for low-income families.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card scroll-reveal" style="--delay: 0.6s">
+                    <div class="feature-icon" style="--color: #87CEEB">🔔</div>
+                    <h3>Smart Alerts</h3>
+                    <p>Get notified about new deals, expiring promotions, and order updates in real-time.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card scroll-reveal" style="--delay: 0.7s">
+                    <div class="feature-icon" style="--color: #FFB347">💳</div>
+                    <h3>Secure Payment</h3>
+                    <p>Multiple payment options with bank-grade security. Your transactions are safe.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card scroll-reveal" style="--delay: 0.8s">
+                    <div class="feature-icon" style="--color: #98D8C8">📊</div>
+                    <h3>Track Impact</h3>
+                    <p>See how much food you've saved, money you've saved, and CO₂ emissions reduced.</p>
+                    <div class="feature-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOD LISTINGS / DEALS ===== -->
+    <section id="listings" class="section listings-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">🔥 Hot Deals</span>
+                <h2 class="section-title">Today's <span class="gradient-text">Best Deals</span></h2>
+                <p class="section-subtitle">Grab these deals before they're gone!</p>
+            </div>
+            <!-- Filters -->
+            <div class="filter-bar scroll-reveal">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search food, restaurants..." oninput="filterListings()">
+                </div>
+                <div class="filter-chips" id="filterChips">
+                    <button class="chip active" data-filter="all" onclick="setFilter(this, 'all')">All</button>
+                    <button class="chip" data-filter="restaurant" onclick="setFilter(this, 'restaurant')">🍽️ Restaurants</button>
+                    <button class="chip" data-filter="cafe" onclick="setFilter(this, 'cafe')">☕ Cafés</button>
+                    <button class="chip" data-filter="bakery" onclick="setFilter(this, 'bakery')">🥐 Bakeries</button>
+                    <button class="chip" data-filter="supermarket" onclick="setFilter(this, 'supermarket')">🏪 Supermarkets</button>
+                    <button class="chip" data-filter="convenience" onclick="setFilter(this, 'convenience')">🏪 Convenience</button>
+                </div>
+                <div class="filter-dropdowns">
+                    <select id="sortFilter" onchange="sortListings()">
+                        <option value="popular">Most Popular</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="discount">Highest Discount</option>
+                        <option value="newest">Newest First</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Listings Grid -->
+            <div class="listings-grid" id="listingsGrid">
+                <!-- Cards are injected by JS -->
+            </div>
+            <div class="load-more-container scroll-reveal">
+                <button class="btn btn-large btn-gradient" onclick="loadMoreDeals()">
+                    <i class="fas fa-plus"></i> Load More Deals
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal product-modal">
+            <button class="modal-close" onclick="closeModal('productModal')"><i class="fas fa-times"></i></button>
+            <div class="product-detail">
+                <div class="product-detail-image" id="productDetailImage">
+                    <div class="discount-badge" id="productDetailDiscount"></div>
+                    <span class="product-emoji" id="productDetailEmoji"></span>
+                </div>
+                <div class="product-detail-info">
+                    <div class="product-detail-store" id="productDetailStore"></div>
+                    <h2 id="productDetailName"></h2>
+                    <div class="product-detail-prices">
+                        <span class="original-price" id="productDetailOrigPrice"></span>
+                        <span class="discounted-price" id="productDetailDiscPrice"></span>
+                    </div>
+                    <div class="product-detail-meta">
+                        <div class="meta-item"><i class="fas fa-clock"></i> <span id="productDetailPickup"></span></div>
+                        <div class="meta-item"><i class="fas fa-map-marker-alt"></i> <span id="productDetailLocation"></span></div>
+                        <div class="meta-item"><i class="fas fa-box"></i> <span id="productDetailQty"></span> left</div>
+                        <div class="meta-item"><i class="fas fa-calendar"></i> <span id="productDetailExpiry"></span></div>
+                    </div>
+                    <div class="product-detail-desc" id="productDetailDesc"></div>
+                    <div class="product-detail-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                            <span id="qtyDisplay">1</span>
+                            <button class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+                        <button class="btn btn-large btn-gradient" onclick="addToCart()">
+                            <i class="fas fa-cart-plus"></i> Add to Cart — <span id="cartItemPrice"></span>
+                            <span class="btn-shine"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MEALSHARE SECTION ===== -->
+    <section id="mealshare" class="section mealshare-section">
+        <div class="mealshare-bg">
+            <div class="ms-shape ms-shape-1"></div>
+            <div class="ms-shape ms-shape-2"></div>
+        </div>
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">❤️ Make a Difference</span>
+                <h2 class="section-title">MealShare <span class="gradient-text">Programme</span></h2>
+                <p class="section-subtitle">Small donations, big impact. Help feed those in need.</p>
+            </div>
+            <div class="mealshare-content">
+                <div class="mealshare-info scroll-reveal">
+                    <div class="ms-impact-cards">
+                        <div class="ms-impact-card">
+                            <div class="ms-emoji">👨‍👩‍👧‍👦</div>
+                            <div class="ms-number">2,500+</div>
+                            <div class="ms-label">Families Helped</div>
+                        </div>
+                        <div class="ms-impact-card">
+                            <div class="ms-emoji">🍜</div>
+                            <div class="ms-number">15,000+</div>
+                            <div class="ms-label">Meals Provided</div>
+                        </div>
+                        <div class="ms-impact-card">
+                            <div class="ms-emoji">💰</div>
+                            <div class="ms-number">RM85,000+</div>
+                            <div class="ms-label">Funds Collected</div>
+                        </div>
+                    </div>
+                    <p class="ms-description">MealShare allows you to donate small amounts during checkout — RM1, RM3, or RM5 — to provide meal vouchers for low-income households, students facing financial difficulties, and community welfare organisations across Malaysia.</p>
+                    <div class="ms-beneficiaries">
+                        <h4>Who Benefits?</h4>
+                        <div class="beneficiary-list">
+                            <div class="beneficiary"><i class="fas fa-home"></i> Low-income households</div>
+                            <div class="beneficiary"><i class="fas fa-graduation-cap"></i> Students in need</div>
+                            <div class="beneficiary"><i class="fas fa-hands-helping"></i> Community organisations</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mealshare-donate scroll-reveal">
+                    <div class="donate-card">
+                        <div class="donate-heart">❤️</div>
+                        <h3>Donate Now</h3>
+                        <p>Every ringgit counts towards feeding someone in need.</p>
+                        <div class="donate-amounts">
+                            <button class="donate-btn" onclick="selectDonation(1)" data-amount="1">RM1</button>
+                            <button class="donate-btn active" onclick="selectDonation(3)" data-amount="3">RM3</button>
+                            <button class="donate-btn" onclick="selectDonation(5)" data-amount="5">RM5</button>
+                            <button class="donate-btn" onclick="selectDonation(10)" data-amount="10">RM10</button>
+                        </div>
+                        <div class="donate-custom">
+                            <label>Or enter custom amount:</label>
+                            <div class="custom-input">
+                                <span>RM</span>
+                                <input type="number" id="customDonation" placeholder="0" min="1" oninput="customDonationChange()">
+                            </div>
+                        </div>
+                        <button class="btn btn-large btn-gradient donate-submit" onclick="processDonation()">
+                            <i class="fas fa-heart"></i> Donate Now
+                            <span class="btn-shine"></span>
+                        </button>
+                        <div class="donate-message" id="donateMessage"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REWARDS SECTION ===== -->
+    <section id="rewards" class="section rewards-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">🏆 Loyalty Rewards</span>
+                <h2 class="section-title">Earn <span class="gradient-text">Reward Points</span></h2>
+                <p class="section-subtitle">Every purchase earns you points. Spend them however you like!</p>
+            </div>
+            <div class="rewards-content">
+                <div class="rewards-visual scroll-reveal">
+                    <div class="rewards-circle">
+                        <div class="circle-outer">
+                            <svg viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="8"/>
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="url(#rewardGrad)" stroke-width="8" stroke-dasharray="565.48" stroke-dashoffset="200" stroke-linecap="round" class="reward-progress" transform="rotate(-90 100 100)"/>
+                                <defs><linearGradient id="rewardGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF6B6B"/><stop offset="100%" stop-color="#FFE66D"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <div class="circle-inner">
+                            <div class="reward-emoji">🎁</div>
+                            <div class="reward-pts">2,450</div>
+                            <div class="reward-pts-label">points</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rewards-info scroll-reveal">
+                    <div class="reward-rule">
+                        <div class="rule-icon">💰</div>
+                        <div class="rule-text">
+                            <h4>RM1 Spent = 1 Point</h4>
+                            <p>Every ringgit you spend on FoodSaver earns you a reward point.</p>
+                        </div>
+                    </div>
+                    <div class="reward-rule">
+                        <div class="rule-icon">🏷️</div>
+                        <div class="rule-text">
+                            <h4>Redeem Discounts</h4>
+                            <p>Use your points for discounts on future purchases. 100 points = RM5 off.</p>
+                        </div>
+                    </div>
+                    <div class="reward-rule">
+                        <div class="rule-icon">🎫</div>
+                        <div class="rule-text">
+                            <h4>Get Vouchers</h4>
+                            <p>Exchange points for exclusive vouchers from partner businesses.</p>
+                        </div>
+                    </div>
+                    <div class="reward-rule">
+                        <div class="rule-icon">❤️</div>
+                        <div class="rule-text">
+                            <h4>Donate to MealShare</h4>
+                            <p>Convert your points into MealShare donations. 50 points = 1 meal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QR CODE PICKUP SECTION ===== -->
+    <section id="qr-section" class="section qr-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">📱 Quick Pickup</span>
+                <h2 class="section-title">QR Code <span class="gradient-text">Verification</span></h2>
+                <p class="section-subtitle">Fast, contactless pickup with your unique QR code</p>
+            </div>
+            <div class="qr-demo scroll-reveal">
+                <div class="qr-phone">
+                    <div class="qr-screen">
+                        <div class="qr-order-info">
+                            <div class="qr-order-id">#FS-2024-0847</div>
+                            <div class="qr-order-status">Ready for Pickup</div>
+                        </div>
+                        <div class="qr-code-display">
+                            <div class="qr-pattern" id="qrPattern">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                        <div class="qr-timer">
+                            <i class="fas fa-clock"></i> Pickup before: <span id="qrTimer">45:00</span>
+                        </div>
+                        <div class="qr-instructions">
+                            <p>📱 Show this QR code at the counter</p>
+                            <p>✅ Business will scan to verify</p>
+                            <p>📦 Collect your food and enjoy!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="qr-steps">
+                    <div class="qr-step">
+                        <div class="qr-step-num">1</div>
+                        <h4>Complete Purchase</h4>
+                        <p>Pay through the app and receive your digital receipt with QR code.</p>
+                    </div>
+                    <div class="qr-step-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="qr-step">
+                        <div class="qr-step-num">2</div>
+                        <h4>Visit Store</h4>
+                        <p>Go to the store during the specified pickup time window.</p>
+                    </div>
+                    <div class="qr-step-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="qr-step">
+                        <div class="qr-step-num">3</div>
+                        <h4>Scan & Collect</h4>
+                        <p>Show your QR code. The business scans it and hands over your food.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BUSINESS SECTION ===== -->
+    <section id="business" class="section business-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">💼 For Businesses</span>
+                <h2 class="section-title">Partner with <span class="gradient-text">FoodSaver</span></h2>
+                <p class="section-subtitle">Turn surplus into revenue. Reduce waste, increase profits.</p>
+            </div>
+            <div class="business-content">
+                <div class="business-benefits scroll-reveal">
+                    <div class="biz-benefit">
+                        <div class="biz-icon">📈</div>
+                        <h4>Recover Revenue</h4>
+                        <p>Turn unsold food into income instead of throwing it away.</p>
+                    </div>
+                    <div class="biz-benefit">
+                        <div class="biz-icon">🌍</div>
+                        <h4>Go Green</h4>
+                        <p>Reduce your carbon footprint and contribute to sustainability.</p>
+                    </div>
+                    <div class="biz-benefit">
+                        <div class="biz-icon">👥</div>
+                        <h4>Gain Customers</h4>
+                        <p>Attract new customers who discover your store through FoodSaver.</p>
+                    </div>
+                    <div class="biz-benefit">
+                        <div class="biz-icon">📊</div>
+                        <h4>Smart Dashboard</h4>
+                        <p>Track sales, manage inventory, and analyse performance.</p>
+                    </div>
+                    <div class="biz-benefit">
+                        <div class="biz-icon">⭐</div>
+                        <h4>Featured Listings</h4>
+                        <p>Boost visibility by promoting your listings to appear at the top.</p>
+                    </div>
+                    <div class="biz-benefit">
+                        <div class="biz-icon">🔔</div>
+                        <h4>Order Management</h4>
+                        <p>Easily manage incoming orders and pickup schedules.</p>
+                    </div>
+                </div>
+                <div class="business-commission scroll-reveal">
+                    <div class="commission-card">
+                        <h3>Simple Commission Model</h3>
+                        <div class="commission-visual">
+                            <div class="commission-circle">
+                                <div class="commission-pie">
+                                    <div class="pie-slice biz-slice"></div>
+                                    <div class="pie-slice fs-slice"></div>
+                                </div>
+                                <div class="commission-labels">
+                                    <div class="comm-label biz-label">
+                                        <span class="dot dot-biz"></span> Business: 90%
+                                    </div>
+                                    <div class="comm-label fs-label">
+                                        <span class="dot dot-fs"></span> FoodSaver: 10%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="commission-example">
+                                <div class="example-row">
+                                    <span>Product sold for:</span>
+                                    <strong>RM10.00</strong>
+                                </div>
+                                <div class="example-row">
+                                    <span>Business receives:</span>
+                                    <strong class="green">RM9.00</strong>
+                                </div>
+                                <div class="example-row">
+                                    <span>FoodSaver commission:</span>
+                                    <strong class="orange">RM1.00</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-large btn-gradient" onclick="openModal('registerModal')">
+                            <i class="fas fa-store"></i> Register Your Business
+                            <span class="btn-shine"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SHOPPING CART SIDEBAR ===== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty</p>
+                <small>Browse deals and add items to your cart</small>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">RM0.00</span>
+            </div>
+            <div class="cart-savings">
+                <span>You save</span>
+                <span class="savings-amount" id="cartSavings">RM0.00</span>
+            </div>
+            <div class="cart-mealshare-option">
+                <label class="ms-toggle">
+                    <input type="checkbox" id="cartMealshare" onchange="toggleMealshare()">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>Add RM3 to MealShare ❤️</span>
+            </div>
+            <button class="btn btn-large btn-gradient checkout-btn" onclick="proceedToCheckout()">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+                <span class="btn-shine"></span>
+            </button>
+        </div>
+    </div>
+    <!-- Cart FAB -->
+    <button class="cart-fab" id="cartFab" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+        <span class="cart-fab-pulse"></span>
+    </button>
+
+    <!-- ===== CHECKOUT MODAL ===== -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal checkout-modal">
+            <button class="modal-close" onclick="closeModal('checkoutModal')"><i class="fas fa-times"></i></button>
+            <div class="checkout-content">
+                <div class="checkout-steps">
+                    <div class="checkout-step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span>Review</span>
+                    </div>
+                    <div class="checkout-line"></div>
+                    <div class="checkout-step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span>Payment</span>
+                    </div>
+                    <div class="checkout-line"></div>
+                    <div class="checkout-step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span>Confirm</span>
+                    </div>
+                </div>
+                <div class="checkout-body" id="checkoutBody">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal auth-modal">
+            <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+            <div class="auth-content">
+                <div class="auth-header">
+                    <span class="auth-emoji">👋</span>
+                    <h2>Welcome Back!</h2>
+                    <p>Log in to your FoodSaver account</p>
+                </div>
+                <div class="auth-social">
+                    <button class="btn-social google" onclick="socialLogin('Google')">
+                        <i class="fab fa-google"></i> Continue with Google
+                    </button>
+                </div>
+                <div class="auth-divider"><span>or</span></div>
+                <form class="auth-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" required placeholder="••••••••" id="loginPassword">
+                        <button type="button" class="toggle-pw" onclick="togglePassword('loginPassword')"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox"> Remember me
+                            <span class="checkmark"></span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-large btn-gradient">
+                        <i class="fas fa-sign-in-alt"></i> Log In
+                        <span class="btn-shine"></span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal')">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== REGISTER MODAL ===== -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal auth-modal">
+            <button class="modal-close" onclick="closeModal('registerModal')"><i class="fas fa-times"></i></button>
+            <div class="auth-content">
+                <div class="auth-header">
+                    <span class="auth-emoji">🎉</span>
+                    <h2>Join FoodSaver</h2>
+                    <p>Create an account and start saving!</p>
+                </div>
+                <div class="auth-social">
+                    <button class="btn-social google" onclick="socialLogin('Google')">
+                        <i class="fab fa-google"></i> Sign up with Google
+                    </button>
+                </div>
+                <div class="auth-divider"><span>or</span></div>
+                <form class="auth-form" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone</label>
+                        <input type="tel" required placeholder="+60 12-345 6789">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" required placeholder="••••••••" id="regPassword">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Confirm</label>
+                            <input type="password" required placeholder="••••••••" id="regConfirmPassword">
+                        </div>
+                    </div>
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" required> I agree to the <a href="#">Terms</a> & <a href="#">Privacy Policy</a>
+                        <span class="checkmark"></span>
+                    </label>
+                    <button type="submit" class="btn btn-large btn-gradient">
+                        <i class="fas fa-user-plus"></i> Create Account
+                        <span class="btn-shine"></span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    Already have an account? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal')">Log In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="section testimonials-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">💬 Testimonials</span>
+                <h2 class="section-title">What People <span class="gradient-text">Say</span></h2>
+                <p class="section-subtitle">Real stories from our happy community</p>
+            </div>
+            <div class="testimonials-slider scroll-reveal" id="testimonialSlider">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"FoodSaver helped me save RM200 last month! I get amazing food from top restaurants at half price. It's a win-win for everyone!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩</div>
+                        <div class="author-info">
+                            <strong>Sarah Ahmad</strong>
+                            <span>Kuala Lumpur</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"As a café owner, FoodSaver turned my leftovers into extra income. Instead of throwing food away, I'm making RM500+ extra per month!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨</div>
+                        <div class="author-info">
+                            <strong>Raj Kumar</strong>
+                            <span>Café Owner, Penang</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The MealShare programme is wonderful. I donated RM30 last month and it feels great knowing I helped feed families in need."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍🎓</div>
+                        <div class="author-info">
+                            <strong>Aisyah Binti Razak</strong>
+                            <span>Student, Alor Setar</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The reward points system keeps me coming back. I've redeemed so many vouchers! Plus the QR pickup is super convenient."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍💼</div>
+                        <div class="author-info">
+                            <strong>David Tan</strong>
+                            <span>Business Executive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots" id="testimonialDots"></div>
+        </div>
+    </section>
+
+    <!-- ===== EXPANSION MAP ===== -->
+    <section id="expansion" class="section expansion-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">🗺️ Our Journey</span>
+                <h2 class="section-title">Expanding Across <span class="gradient-text">Malaysia</span></h2>
+                <p class="section-subtitle">Starting from Alor Setar, going nationwide</p>
+            </div>
+            <div class="expansion-timeline scroll-reveal">
+                <div class="timeline-item active">
+                    <div class="timeline-marker">
+                        <div class="marker-pulse"></div>
+                        <span>✅</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase 1</div>
+                        <h4>Alor Setar</h4>
+                        <p>Our home base. Launching with 100+ partner stores.</p>
+                        <span class="timeline-status">LAUNCHED</span>
+                    </div>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><span>🚀</span></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase 2</div>
+                        <h4>Kedah</h4>
+                        <p>Expanding across the entire state of Kedah.</p>
+                        <span class="timeline-status upcoming">COMING SOON</span>
+                    </div>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><span>🌟</span></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase 3</div>
+                        <h4>Northern Region</h4>
+                        <p>Perlis, Penang, and Kedah — reaching more Malaysians.</p>
+                        <span class="timeline-status upcoming">PLANNED</span>
+                    </div>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><span>🇲🇾</span></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase 4</div>
+                        <h4>Nationwide</h4>
+                        <p>From Peninsular to East Malaysia — food saving everywhere!</p>
+                        <span class="timeline-status upcoming">FUTURE GOAL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT / NEWSLETTER ===== -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-badge">📧 Get in Touch</span>
+                <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+                <p class="section-subtitle">Have questions? We'd love to hear from you!</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info scroll-reveal">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Alor Setar, Kedah, Malaysia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hello@foodsaver.my</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+60 12-345 6789</p>
+                        </div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form scroll-reveal" onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <input type="text" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" required placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="" disabled selected>Select Topic</option>
+                            <option>General Inquiry</option>
+                            <option>Business Partnership</option>
+                            <option>Technical Support</option>
+                            <option>MealShare Programme</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" required placeholder="Your Message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-large btn-gradient">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                        <span class="btn-shine"></span>
+                    </button>
+                </form>
+            </div>
+            <!-- Newsletter -->
+            <div class="newsletter scroll-reveal">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h3>📬 Subscribe to Our Newsletter</h3>
+                        <p>Get the latest deals, updates, and food-saving tips delivered to your inbox!</p>
+                    </div>
+                    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                        <input type="email" required placeholder="Enter your email address">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" fill="currentColor"/>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <div class="footer-logo">
+                        <span>🥘</span> Food<span class="highlight">Saver</span>
+                    </div>
+                    <p>Save Food, Save Money, Save the Planet. Supporting UN SDG: Zero Poverty.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#listings">Food Deals</a></li>
+                        <li><a href="#mealshare">MealShare</a></li>
+                        <li><a href="#rewards">Rewards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Business</h4>
+                    <ul>
+                        <li><a href="#business">Partner with Us</a></li>
+                        <li><a href="#">Business Dashboard</a></li>
+                        <li><a href="#">Featured Listings</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FoodSaver. All rights reserved. Made with ❤️ in Malaysia.</p>
+                <p>Supporting United Nations SDG: Zero Poverty</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ===== NOTIFICATION TOAST ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
